@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Viewing books</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Book List</h2>
+
+<table>
+    <tr>
+        <th>Image</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Pages</th>
+        <th>Language</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td><img src="{{ book.image.url }}" height="100px" width="100px"></td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.price }}</td>
+        <td>{{ book.pages }}</td>
+        <td>{{ book.language }}</td>
+        <td><a class="btn btn-danger" href="{% url 'books:details' book.id %}">Details</a>
+            <a class="btn btn-danger" href="{% url 'books:edit' book.id %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'books:delete' book.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+<!--displaying as a list-->
+<!--<ol>-->
+<!--    {% for i in books %}-->
+<!--    <li >Book List</li>-->
+<!--    <ul>-->
+<!--        <li>Title={{i.title}}</li>-->
+<!--        <li>Author={{i.author}}</li>-->
+<!--        <li>Price={{i.price}}</li>-->
+<!--        <li>Pages={{i.pages}}</li>-->
+<!--        <li>Language={{i.language}}</li>-->
+<!--    </ul>-->
+<!--    {% endfor %}-->
+
+<!--</ol>-->
+
+
+</body>
+</html>
